@@ -1,7 +1,7 @@
 # aireliance
 
 [![tests](https://github.com/Decadentry/aireliance/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/aireliance/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25615063.svg)](https://doi.org/10.5281/zenodo.25615063)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10-3.12](https://img.shields.io/badge/python-3.10--3.12-blue.svg)](pyproject.toml)
 
@@ -205,7 +205,9 @@ summary numbers. Not for clinical use.
 
 ## How to cite
 
-Please cite the software (see `CITATION.cff`; DOI added at release), the source paper (doi:10.1111/iej.70046), and,
+Software: [doi:10.5281/zenodo.25615063](https://doi.org/10.5281/zenodo.25615063) (v1.0.0; all versions [doi:10.5281/zenodo.25615062](https://doi.org/10.5281/zenodo.25615062)). Technical note (4 pages, PDF in `docs/`): [doi:10.5281/zenodo.25615099](https://doi.org/10.5281/zenodo.25615099).
+
+Please cite the software (see `CITATION.cff`), the source paper (doi:10.1111/iej.70046), and,
 when you use the Collab-CXR analysis, Moehring et al. 2025 (doi:10.1038/s41597-025-05054-0).
 
 ## Acknowledgements
