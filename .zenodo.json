@@ -1,0 +1,14 @@
+{
+  "title": "aireliance: reliance metrics, pilot-based sample size and power simulation for human-AI reader studies",
+  "upload_type": "software",
+  "description": "Python library and open analyses for reader studies of AI assistance: agreement with AI decomposed into following a correct and a wrong AI (exact identities, change decomposition, switch tables), checks that use only the published numbers of Ramezanzade et al., Int Endod J 2026 (sample size, effect-size CI, assurance, pilot planning, implied following rates), a re-analysis of the public Collab-CXR radiologist-AI experiment (CC BY 4.0, downloaded by script) and simulated two-arm reader trials with power for agreement and accuracy. Research and education use only; not a medical device.",
+  "creators": [
+    {"name": "Boustani Hezarani, Hossein", "affiliation": "Decadentry", "orcid": "0009-0007-8481-0498"}
+  ],
+  "keywords": ["human-AI collaboration", "reader study", "automation bias", "reliance", "sample size", "dental AI", "randomised trial", "radiology"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.1111/iej.70046", "relation": "references", "resource_type": "publication-article"},
+    {"identifier": "10.1038/s41597-025-05054-0", "relation": "references", "resource_type": "publication-article"}
+  ]
+}

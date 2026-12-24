@@ -1,0 +1,819 @@
+{
+  "base_design": {
+    "n_per_arm": 31,
+    "n_cases": 292,
+    "ai_accuracy": 0.78,
+    "r_correct": 0.78,
+    "r_wrong": 0.68,
+    "r_correct_2": null,
+    "r_wrong_2": null,
+    "sd_reader": 0.5,
+    "rho": 0.5,
+    "sd_case": 1.0
+  },
+  "reps": 400,
+  "scenarios": {
+    "A_undiscriminating": {
+      "second_arm_rates": {
+        "r_correct_2": 0.833,
+        "r_wrong_2": 0.818
+      },
+      "cells": [
+        {
+          "n_per_arm": 9,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.31,
+          "mcse_agreement": 0.023124662159694356,
+          "power_accuracy": 0.0575,
+          "mcse_accuracy": 0.011639775556255371,
+          "mean_diff_agreement": 0.07055555555555557,
+          "mean_diff_accuracy": 0.013733333333333327
+        },
+        {
+          "n_per_arm": 9,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.3875,
+          "mcse_agreement": 0.024358969087381346,
+          "power_accuracy": 0.0625,
+          "mcse_accuracy": 0.012103072956898178,
+          "mean_diff_agreement": 0.06555000000000001,
+          "mean_diff_accuracy": 0.009205555555555555
+        },
+        {
+          "n_per_arm": 9,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.49,
+          "mcse_agreement": 0.024994999499899976,
+          "power_accuracy": 0.0675,
+          "mcse_accuracy": 0.0125442965127583,
+          "mean_diff_agreement": 0.07226111111111111,
+          "mean_diff_accuracy": 0.01178333333333333
+        },
+        {
+          "n_per_arm": 9,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.59,
+          "mcse_agreement": 0.024591665254715876,
+          "power_accuracy": 0.0725,
+          "mcse_accuracy": 0.012965699942540702,
+          "mean_diff_agreement": 0.07238774733637748,
+          "mean_diff_accuracy": 0.010523211567732116
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.635,
+          "mcse_agreement": 0.024071508054129054,
+          "power_accuracy": 0.08,
+          "mcse_accuracy": 0.013564659966250536,
+          "mean_diff_agreement": 0.07017500000000002,
+          "mean_diff_accuracy": 0.014924999999999992
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.7475,
+          "mcse_agreement": 0.021722324346165167,
+          "power_accuracy": 0.06,
+          "mcse_accuracy": 0.011874342087037916,
+          "mean_diff_agreement": 0.07090750000000001,
+          "mean_diff_accuracy": 0.010392499999999995
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.865,
+          "mcse_agreement": 0.017086178624841776,
+          "power_accuracy": 0.0925,
+          "mcse_accuracy": 0.014486523910172517,
+          "mean_diff_agreement": 0.07173000000000002,
+          "mean_diff_accuracy": 0.011782499999999998
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.9275,
+          "mcse_agreement": 0.012965699942540704,
+          "power_accuracy": 0.1,
+          "mcse_accuracy": 0.015000000000000001,
+          "mean_diff_agreement": 0.07268321917808218,
+          "mean_diff_accuracy": 0.012041952054794525
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.79,
+          "mcse_agreement": 0.0203654118544163,
+          "power_accuracy": 0.0875,
+          "mcse_accuracy": 0.014128318194321643,
+          "mean_diff_agreement": 0.07168064516129032,
+          "mean_diff_accuracy": 0.015467741935483881
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.945,
+          "mcse_agreement": 0.011399013115178002,
+          "power_accuracy": 0.105,
+          "mcse_accuracy": 0.015327671055969333,
+          "mean_diff_agreement": 0.0738,
+          "mean_diff_accuracy": 0.010941935483870959
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.9675,
+          "mcse_agreement": 0.008866192813152663,
+          "power_accuracy": 0.1325,
+          "mcse_accuracy": 0.01695167764559013,
+          "mean_diff_agreement": 0.07153709677419355,
+          "mean_diff_accuracy": 0.01113225806451613
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.9875,
+          "mcse_agreement": 0.005555121510822233,
+          "power_accuracy": 0.1225,
+          "mcse_accuracy": 0.016393119745795794,
+          "mean_diff_agreement": 0.0714361467079099,
+          "mean_diff_accuracy": 0.011068824569156028
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.9525,
+          "mcse_agreement": 0.010635289135702893,
+          "power_accuracy": 0.1475,
+          "mcse_accuracy": 0.017730182599172518,
+          "mean_diff_agreement": 0.07108000000000002,
+          "mean_diff_accuracy": 0.013959999999999981
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.985,
+          "mcse_agreement": 0.006077622890571612,
+          "power_accuracy": 0.14,
+          "mcse_accuracy": 0.01734935157289747,
+          "mean_diff_agreement": 0.07168700000000001,
+          "mean_diff_accuracy": 0.011469
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.9975,
+          "mcse_agreement": 0.002496873044429746,
+          "power_accuracy": 0.1375,
+          "mcse_accuracy": 0.01721872164244489,
+          "mean_diff_agreement": 0.07179250000000001,
+          "mean_diff_accuracy": 0.011061499999999991
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.9975,
+          "mcse_agreement": 0.002496873044429746,
+          "power_accuracy": 0.145,
+          "mcse_accuracy": 0.017605041891458253,
+          "mean_diff_agreement": 0.07063630136986301,
+          "mean_diff_accuracy": 0.010198287671232886
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.9975,
+          "mcse_agreement": 0.002496873044429746,
+          "power_accuracy": 0.22,
+          "mcse_accuracy": 0.02071231517720798,
+          "mean_diff_agreement": 0.06919875000000003,
+          "mean_diff_accuracy": 0.015041249999999982
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 1.0,
+          "mcse_agreement": 0.0,
+          "power_accuracy": 0.175,
+          "mcse_accuracy": 0.01899835519196333,
+          "mean_diff_agreement": 0.07091125000000002,
+          "mean_diff_accuracy": 0.010258749999999997
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 1.0,
+          "mcse_agreement": 0.0,
+          "power_accuracy": 0.23,
+          "mcse_accuracy": 0.021041625412500813,
+          "mean_diff_agreement": 0.07196531249999999,
+          "mean_diff_accuracy": 0.011372812499999998
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 1.0,
+          "mcse_agreement": 0.0,
+          "power_accuracy": 0.255,
+          "mcse_accuracy": 0.02179306082219751,
+          "mean_diff_agreement": 0.07100513698630136,
+          "mean_diff_accuracy": 0.01040753424657535
+        }
+      ]
+    },
+    "B_discriminating": {
+      "second_arm_rates": {
+        "r_correct_2": 0.884,
+        "r_wrong_2": 0.63
+      },
+      "cells": [
+        {
+          "n_per_arm": 9,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.305,
+          "mcse_agreement": 0.023020371413163602,
+          "power_accuracy": 0.6175,
+          "mcse_accuracy": 0.02429988425898362,
+          "mean_diff_agreement": 0.07294444444444446,
+          "mean_diff_accuracy": 0.09465555555555558
+        },
+        {
+          "n_per_arm": 9,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.4125,
+          "mcse_agreement": 0.02461421083439402,
+          "power_accuracy": 0.815,
+          "mcse_accuracy": 0.019414878315353924,
+          "mean_diff_agreement": 0.07113333333333334,
+          "mean_diff_accuracy": 0.09126666666666669
+        },
+        {
+          "n_per_arm": 9,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.505,
+          "mcse_agreement": 0.02499874996874844,
+          "power_accuracy": 0.915,
+          "mcse_accuracy": 0.013944084767384337,
+          "mean_diff_agreement": 0.070175,
+          "mean_diff_accuracy": 0.09238055555555558
+        },
+        {
+          "n_per_arm": 9,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.575,
+          "mcse_agreement": 0.024717149916606486,
+          "power_accuracy": 0.9775,
+          "mcse_accuracy": 0.00741514497498194,
+          "mean_diff_agreement": 0.06907534246575342,
+          "mean_diff_accuracy": 0.0912937595129376
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.645,
+          "mcse_agreement": 0.02392566613492715,
+          "power_accuracy": 0.925,
+          "mcse_accuracy": 0.01316956719106592,
+          "mean_diff_agreement": 0.07191000000000003,
+          "mean_diff_accuracy": 0.09336000000000005
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.795,
+          "mcse_agreement": 0.020185081124434453,
+          "power_accuracy": 0.99,
+          "mcse_accuracy": 0.004974937185533102,
+          "mean_diff_agreement": 0.07029250000000002,
+          "mean_diff_accuracy": 0.09227750000000003
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.8575,
+          "mcse_agreement": 0.017478111311008404,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.06895749999999999,
+          "mean_diff_accuracy": 0.0898
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.93,
+          "mcse_agreement": 0.01275735082217307,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.07046746575342466,
+          "mean_diff_accuracy": 0.0916121575342466
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.8525,
+          "mcse_agreement": 0.017730182599172518,
+          "power_accuracy": 0.985,
+          "mcse_accuracy": 0.006077622890571612,
+          "mean_diff_agreement": 0.07344193548387096,
+          "mean_diff_accuracy": 0.09292580645161294
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.94,
+          "mcse_agreement": 0.011874342087037922,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.07031612903225806,
+          "mean_diff_accuracy": 0.0920129032258065
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.9725,
+          "mcse_agreement": 0.00817675822071314,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.06904354838709677,
+          "mean_diff_accuracy": 0.09124354838709678
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.99,
+          "mcse_agreement": 0.004974937185533102,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.07169520547945211,
+          "mean_diff_accuracy": 0.09244421122403884
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.97,
+          "mcse_agreement": 0.008529361054615993,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.07442800000000002,
+          "mean_diff_accuracy": 0.094896
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.9825,
+          "mcse_agreement": 0.006556247020971671,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.06919800000000001,
+          "mean_diff_accuracy": 0.09131999999999998
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.995,
+          "mcse_agreement": 0.0035266839949164726,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.06993250000000001,
+          "mean_diff_accuracy": 0.0917415
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 1.0,
+          "mcse_agreement": 0.0,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.071761301369863,
+          "mean_diff_accuracy": 0.09314999999999994
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 1.0,
+          "mcse_agreement": 0.0,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.07401500000000004,
+          "mean_diff_accuracy": 0.09364999999999998
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 1.0,
+          "mcse_agreement": 0.0,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.07041062500000002,
+          "mean_diff_accuracy": 0.09237687500000004
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 1.0,
+          "mcse_agreement": 0.0,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.069565,
+          "mean_diff_accuracy": 0.09113437500000002
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 1.0,
+          "mcse_agreement": 0.0,
+          "power_accuracy": 1.0,
+          "mcse_accuracy": 0.0,
+          "mean_diff_agreement": 0.07026616010273973,
+          "mean_diff_accuracy": 0.09209235873287669
+        }
+      ]
+    },
+    "null": {
+      "second_arm_rates": {},
+      "cells": [
+        {
+          "n_per_arm": 9,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.0475,
+          "mcse_agreement": 0.010635289135702893,
+          "power_accuracy": 0.0475,
+          "mcse_accuracy": 0.010635289135702893,
+          "mean_diff_agreement": -0.001844444444444445,
+          "mean_diff_accuracy": -0.0007111111111111063
+        },
+        {
+          "n_per_arm": 9,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.065,
+          "mcse_agreement": 0.01232629303562105,
+          "power_accuracy": 0.05,
+          "mcse_accuracy": 0.010897247358851683,
+          "mean_diff_agreement": 0.0018666666666666656,
+          "mean_diff_accuracy": 0.0015444444444444407
+        },
+        {
+          "n_per_arm": 9,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.0425,
+          "mcse_agreement": 0.010086345968684596,
+          "power_accuracy": 0.045,
+          "mcse_accuracy": 0.01036520622081394,
+          "mean_diff_agreement": -0.0037472222222222117,
+          "mean_diff_accuracy": -0.00021944444444444434
+        },
+        {
+          "n_per_arm": 9,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.06,
+          "mcse_agreement": 0.011874342087037916,
+          "power_accuracy": 0.05,
+          "mcse_accuracy": 0.010897247358851683,
+          "mean_diff_agreement": 0.0021974885844748843,
+          "mean_diff_accuracy": 0.001061643835616441
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.0475,
+          "mcse_agreement": 0.010635289135702893,
+          "power_accuracy": 0.03,
+          "mcse_accuracy": 0.00852936105461599,
+          "mean_diff_agreement": -0.0008149999999999913,
+          "mean_diff_accuracy": -0.0002950000000000072
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.0625,
+          "mcse_agreement": 0.012103072956898178,
+          "power_accuracy": 0.055,
+          "mcse_accuracy": 0.011399013115177999,
+          "mean_diff_agreement": 0.002624999999999999,
+          "mean_diff_accuracy": 0.001390000000000003
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.06,
+          "mcse_agreement": 0.011874342087037916,
+          "power_accuracy": 0.05,
+          "mcse_accuracy": 0.010897247358851683,
+          "mean_diff_agreement": -0.0005599999999999936,
+          "mean_diff_accuracy": -0.000512500000000003
+        },
+        {
+          "n_per_arm": 20,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.0675,
+          "mcse_agreement": 0.0125442965127583,
+          "power_accuracy": 0.0625,
+          "mcse_accuracy": 0.012103072956898178,
+          "mean_diff_agreement": 0.000898544520547947,
+          "mean_diff_accuracy": 0.0006913527397260266
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.06,
+          "mcse_agreement": 0.011874342087037916,
+          "power_accuracy": 0.0425,
+          "mcse_accuracy": 0.010086345968684596,
+          "mean_diff_agreement": -0.0011741935483870988,
+          "mean_diff_accuracy": -0.0029032258064516127
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.0475,
+          "mcse_agreement": 0.010635289135702893,
+          "power_accuracy": 0.0575,
+          "mcse_accuracy": 0.011639775556255371,
+          "mean_diff_agreement": -0.00043709677419353804,
+          "mean_diff_accuracy": -0.0005274193548387104
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.0675,
+          "mcse_agreement": 0.0125442965127583,
+          "power_accuracy": 0.0375,
+          "mcse_accuracy": 0.009499177595981664,
+          "mean_diff_agreement": 0.0013250000000000059,
+          "mean_diff_accuracy": 0.00023629032258063509
+        },
+        {
+          "n_per_arm": 31,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.0275,
+          "mcse_agreement": 0.008176758220713145,
+          "power_accuracy": 0.0575,
+          "mcse_accuracy": 0.011639775556255371,
+          "mean_diff_agreement": 0.0003322470172337788,
+          "mean_diff_accuracy": 0.0003035240830755717
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.06,
+          "mcse_agreement": 0.011874342087037916,
+          "power_accuracy": 0.0475,
+          "mcse_accuracy": 0.010635289135702893,
+          "mean_diff_agreement": -0.00022400000000000198,
+          "mean_diff_accuracy": -0.0011999999999999956
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.0575,
+          "mcse_agreement": 0.011639775556255371,
+          "power_accuracy": 0.0575,
+          "mcse_accuracy": 0.011639775556255371,
+          "mean_diff_agreement": 0.0011299999999999997,
+          "mean_diff_accuracy": 0.0001300000000000004
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.07,
+          "mcse_agreement": 0.012757350822173075,
+          "power_accuracy": 0.0425,
+          "mcse_accuracy": 0.010086345968684596,
+          "mean_diff_agreement": -0.0007929999999999995,
+          "mean_diff_accuracy": -0.0002660000000000004
+        },
+        {
+          "n_per_arm": 50,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.0475,
+          "mcse_agreement": 0.010635289135702893,
+          "power_accuracy": 0.0375,
+          "mcse_accuracy": 0.009499177595981664,
+          "mean_diff_agreement": -0.000505136986301363,
+          "mean_diff_accuracy": -0.0005945205479452121
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 25,
+          "reps": 400,
+          "power_agreement": 0.0675,
+          "mcse_agreement": 0.0125442965127583,
+          "power_accuracy": 0.0725,
+          "mcse_accuracy": 0.012965699942540702,
+          "mean_diff_agreement": -0.0014187500000000016,
+          "mean_diff_accuracy": -0.0011587499999999994
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 50,
+          "reps": 400,
+          "power_agreement": 0.06,
+          "mcse_agreement": 0.011874342087037916,
+          "power_accuracy": 0.0475,
+          "mcse_accuracy": 0.010635289135702893,
+          "mean_diff_agreement": 4.999999999999644e-05,
+          "mean_diff_accuracy": 9.125000000000161e-05
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 100,
+          "reps": 400,
+          "power_agreement": 0.0575,
+          "mcse_agreement": 0.011639775556255371,
+          "power_accuracy": 0.05,
+          "mcse_accuracy": 0.010897247358851683,
+          "mean_diff_agreement": 0.0009487499999999948,
+          "mean_diff_accuracy": 0.00015062499999999256
+        },
+        {
+          "n_per_arm": 80,
+          "n_cases": 292,
+          "reps": 400,
+          "power_agreement": 0.0525,
+          "mcse_agreement": 0.01115165346484547,
+          "power_accuracy": 0.0525,
+          "mcse_accuracy": 0.01115165346484547,
+          "mean_diff_agreement": -0.00026648116438356237,
+          "mean_diff_accuracy": -0.0005447345890410937
+        }
+      ]
+    }
+  },
+  "sd_reader_sensitivity_A_31x292": [
+    {
+      "sd_reader": 0.25,
+      "reps": 400,
+      "power_agreement": 1.0,
+      "mcse_agreement": 0.0,
+      "power_accuracy": 0.3025,
+      "mcse_accuracy": 0.02296702799667384,
+      "mean_diff_agreement": 0.07237047061422902,
+      "mean_diff_accuracy": 0.011634721608484373
+    },
+    {
+      "sd_reader": 0.5,
+      "reps": 400,
+      "power_agreement": 0.995,
+      "mcse_agreement": 0.0035266839949164726,
+      "power_accuracy": 0.1575,
+      "mcse_accuracy": 0.018213576666871338,
+      "mean_diff_agreement": 0.07279882898806898,
+      "mean_diff_accuracy": 0.012176866990720327
+    },
+    {
+      "sd_reader": 1.0,
+      "reps": 400,
+      "power_agreement": 0.655,
+      "mcse_agreement": 0.023768413914268656,
+      "power_accuracy": 0.085,
+      "mcse_accuracy": 0.013944084767384343,
+      "mean_diff_agreement": 0.07334014582412729,
+      "mean_diff_accuracy": 0.012554131683605868
+    }
+  ],
+  "A_calibrated_g072_sd_reader_0_8": [
+    {
+      "n_per_arm": 9,
+      "n_cases": 292,
+      "reps": 400,
+      "power_agreement": 0.285,
+      "mcse_agreement": 0.02257072218605333,
+      "power_accuracy": 0.0375,
+      "mcse_accuracy": 0.009499177595981664,
+      "mean_diff_agreement": 0.07098839421613395,
+      "mean_diff_accuracy": 0.010035197869101977
+    },
+    {
+      "n_per_arm": 20,
+      "n_cases": 292,
+      "reps": 400,
+      "power_agreement": 0.615,
+      "mcse_agreement": 0.02432976572020372,
+      "power_accuracy": 0.09,
+      "mcse_accuracy": 0.014309088021254185,
+      "mean_diff_agreement": 0.07162885273972604,
+      "mean_diff_accuracy": 0.011241010273972604
+    },
+    {
+      "n_per_arm": 31,
+      "n_cases": 292,
+      "reps": 400,
+      "power_agreement": 0.7925,
+      "mcse_agreement": 0.02027583228871259,
+      "power_accuracy": 0.0925,
+      "mcse_accuracy": 0.014486523910172517,
+      "mean_diff_agreement": 0.07321420680512597,
+      "mean_diff_accuracy": 0.012134887317719865
+    },
+    {
+      "n_per_arm": 50,
+      "n_cases": 292,
+      "reps": 400,
+      "power_agreement": 0.9425,
+      "mcse_agreement": 0.01163977555625537,
+      "power_accuracy": 0.1475,
+      "mcse_accuracy": 0.017730182599172518,
+      "mean_diff_agreement": 0.07158835616438357,
+      "mean_diff_accuracy": 0.011056506849315076
+    },
+    {
+      "n_per_arm": 80,
+      "n_cases": 292,
+      "reps": 400,
+      "power_agreement": 0.995,
+      "mcse_agreement": 0.0035266839949164726,
+      "power_accuracy": 0.1425,
+      "mcse_accuracy": 0.017478111311008408,
+      "mean_diff_agreement": 0.07234353595890411,
+      "mean_diff_accuracy": 0.011798801369863016
+    }
+  ],
+  "rho_sensitivity_A_31x292": [
+    {
+      "rho": 0.0,
+      "reps": 400,
+      "power_agreement": 0.9975,
+      "mcse_agreement": 0.002496873044429746,
+      "power_accuracy": 0.13,
+      "mcse_accuracy": 0.016815171720800236,
+      "mean_diff_agreement": 0.07146901237295632,
+      "mean_diff_accuracy": 0.011455203269995624
+    },
+    {
+      "rho": 0.5,
+      "reps": 400,
+      "power_agreement": 0.975,
+      "mcse_agreement": 0.007806247497998001,
+      "power_accuracy": 0.17,
+      "mcse_accuracy": 0.01878163997099295,
+      "mean_diff_agreement": 0.07236025187803805,
+      "mean_diff_accuracy": 0.011949292973928454
+    },
+    {
+      "rho": 0.9,
+      "reps": 400,
+      "power_agreement": 0.965,
+      "mcse_agreement": 0.009188987974744557,
+      "power_accuracy": 0.2075,
+      "mcse_accuracy": 0.02027583228871259,
+      "mean_diff_agreement": 0.07214731551038447,
+      "mean_diff_accuracy": 0.01141543305346888
+    }
+  ]
+}

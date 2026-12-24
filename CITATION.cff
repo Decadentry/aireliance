@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the source paper and, for the Collab-CXR analysis, the dataset."
+title: "aireliance: reliance metrics, pilot-based sample size and power simulation for human-AI reader studies"
+abstract: "Python library and open analyses for reader studies of AI assistance: agreement with AI decomposed into following a correct and a wrong AI, checks on the published numbers of Ramezanzade et al. (Int Endod J 2026), a re-analysis of the public Collab-CXR radiologist-AI experiment, and simulated power for agreement and accuracy. Research and education use only."
+type: software
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+version: "1.0.0"
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/Decadentry/aireliance"
+keywords:
+  - human-AI collaboration
+  - reader study
+  - automation bias
+  - reliance
+  - sample size
+  - dental AI
+  - randomised trial
+references:
+  - type: article
+    title: "The Impact of Training Dental Students to Use an Artificial Intelligence-Based Platform for Pulp Exposure Prediction Prior to Deep Caries Excavation: A Proof-of-Concept Randomised Controlled Trial"
+    authors:
+      - family-names: "Ramezanzade"
+        given-names: "Shaqayeq"
+      - family-names: "Dascalu"
+        given-names: "Tudor Laurentiu"
+      - family-names: "Bakhshandeh"
+        given-names: "Azam"
+      - family-names: "Uribe"
+        given-names: "Sergio E."
+      - family-names: "Ibragimov"
+        given-names: "Bulat"
+      - family-names: "Bjørndal"
+        given-names: "Lars"
+    journal: "International Endodontic Journal"
+    volume: 59
+    issue: 6
+    start: 1248
+    end: 1256
+    year: 2026
+    doi: "10.1111/iej.70046"
+  - type: article
+    title: "A Dataset for Understanding Radiologist-Artificial Intelligence Collaboration"
+    authors:
+      - family-names: "Moehring"
+        given-names: "Alex"
+      - name: "and colleagues"
+    journal: "Scientific Data"
+    volume: 12
+    start: 739
+    year: 2025
+    doi: "10.1038/s41597-025-05054-0"

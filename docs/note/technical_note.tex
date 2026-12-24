@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,amsmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{3pt}
+\title{\textbf{aireliance}: agreement with AI, following a correct versus a wrong AI, and planning reader trials of AI assistance\\[2pt]\large Technical note, software version 1.0.0}
+\author{Hossein Boustani Hezarani\\ \small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Reader studies of AI assistance often report agreement with the AI next to accuracy. A proof-of-concept randomised trial in dental students \citep{ramezanzade2026} found mean agreement 0.83 in a trained arm and 0.76 in a control arm (not statistically significant) with accuracy 0.69 vs 0.68, and planned 31 participants per arm for a full trial. We describe \texttt{aireliance}, an open Python library that splits agreement into following a correct and a wrong AI through two exact identities, and apply it in three ways. (i) From the paper's printed numbers only: the sample size of 31 is reproduced by the normal approximation (exact $t$: 32); the agreement difference splits, without further assumptions, into +0.04 from following a correct AI and +0.03 from following a wrong AI. (ii) On the public Collab-CXR experiment (227 radiologists) \citep{moehring2025}, showing the AI raised agreement by 0.029 and accuracy by 0.016 (reader means over four labels); label-level results depend on the decision cut-off. (iii) In simulated reader trials calibrated to the reported effect, 31 readers per arm give power 0.79 for agreement but 0.09 for accuracy. Research and education use only.
+\end{abstract}
+
+\section{Background}
+Clinicians may over- or under-use decision support \citep{goddard2012}, and large radiology experiments found that AI assistance did not improve average performance although the AI outperformed most readers \citep{agarwal2023}. Agreement with the AI is attractive as an outcome because it depends less on the model's own accuracy \citep{ramezanzade2026}, but it mixes two behaviours with opposite effects on accuracy. The dental trial used a ResNet-50 model for pulp exposure before deep caries excavation (10-fold CV accuracy 0.78) \citep{ramezanzade2023} on 292 cases, 9 students per arm. Its data are not public; this note uses only printed numbers from it. Multi-reader multi-case software and generic power calculators address accuracy endpoints but do not split agreement into its two parts or show what an agreement-powered trial implies for accuracy; \texttt{aireliance} fills that gap for trial planners and reviewers.
+
+\section{Software}
+\texttt{aireliance} (Python $\geq$3.10; numpy, pandas, scipy; MIT) is installed with \texttt{pip install git+https://github.com/Decadentry/aireliance}. Main functions: \texttt{reliance\_summary(human, ai, truth)} (binary arrays; returns agreement, accuracy, sensitivity, specificity, F1, $r_c$, $r_w$, discrimination), \texttt{change\_decomposition} and \texttt{split\_from\_changes} (two conditions), \texttt{implied\_following(agreement, accuracy, ai\_accuracy)} (published means), \texttt{n\_per\_group\_t}, \texttt{d\_confidence\_interval}, \texttt{assurance} and \texttt{pilot\_planning\_simulation} (planning), \texttt{TrialDesign} and \texttt{power} (simulation), and a Collab-CXR loader. A command-line tool exposes \texttt{score}, \texttt{implied}, \texttt{samplesize} and \texttt{simulate}; for example \texttt{aireliance implied --agreement 0.76 --accuracy 0.68 --ai-accuracy 0.78}. 33 tests run in continuous integration on Python 3.10--3.12; three experiment scripts regenerate every number in this note in about 3 minutes on 2 CPU cores.
+
+\section{Methods}
+\textbf{Identities.} For a set of binary reads with AI accuracy $a$, let $r_c=P(\text{agree}\mid\text{AI correct})$ and $r_w=P(\text{agree}\mid\text{AI wrong})$. Then
+\begin{equation}
+\text{agreement}=a\,r_c+(1-a)\,r_w,\qquad \text{accuracy}=a\,r_c+(1-a)(1-r_w).
+\end{equation}
+Accuracy rises only if $a\,\Delta r_c>(1-a)\,\Delta r_w$. For two conditions on the same cases, $a\Delta r_c=(\Delta\text{agreement}+\Delta\text{accuracy})/2$ and $(1-a)\Delta r_w=(\Delta\text{agreement}-\Delta\text{accuracy})/2$, with no assumption about $a$; solving for the rates themselves needs $a$. Both are exact for arm means of reader-level values when all readers read the same cases. The library also reports sensitivity, specificity, F1, switch tables for paired unaided/aided reads and oracle bounds.
+
+\textbf{Planning.} Sample size by normal approximation and exact non-central $t$; CI of a standardised difference by inverting the non-central $t$; assurance as the probability of a significant result in the expected direction averaged over $d\sim N(\hat d,\mathrm{se}^2)$ \citep{ohagan2005}; a simulation of planning from 9+9 pilots \citep{albers2018}; SDs back-calculated from printed CIs (symmetric $t$-based, an assumption) with a Welch test and a rounding range ($\pm0.005$ on each printed value).
+
+\textbf{Collab-CXR.} Design 1: 159 readers, different cases per condition; design 2: 33 readers, the same 60 cases in all four AI $\times$ clinical-history conditions; design 3: 35 readers, the same 50 cases first without, then with AI. OSF z7apq (CC BY 4.0), downloaded by script and not redistributed. Four labels with prevalence $\geq10\%$ and AI errors (airspace opacity, atelectasis, cardiomediastinal abnormality, support device; \emph{abnormal} excluded because the AI is positive in 85\% of cases at 0.5); decisions are probabilities $\geq0.5$ for readers and the displayed AI output; the reference is the dataset's binary standard from five US board-certified radiologists; warm-up and labeller rows excluded; clinical-history arms pooled; 83,840 reads. CIs resample readers (cases fixed) and, for pooled changes, readers and cases together. Sensitivity analyses: cut-offs 0.3/0.7, displayed-only atelectasis reads, effects by design, and an emulated between-reader trial.
+
+\textbf{Simulation.} Two arms of readers reading the same cases; reader logit propensities for $r_c$ and $r_w$ (SD 0.5, correlation 0.5) plus a case effect (SD 1.0); intercepts solved so that population-average rates equal the paper-implied values at $a=0.78$ (control 0.78/0.68, trained 0.833/0.818; scenario A) or the same agreement gain with discriminating following (0.884/0.63; scenario B). A calibration with reader SD 0.8 matches $g\approx0.72$. Welch $t$ on reader-level agreement and accuracy, 400 replicates per cell.
+
+\section{Results}
+\textbf{Paper checks.} $n$ per arm for $g=0.72$: 30.3 (normal) and 31.3 (exact $t$; power 0.796 at 31). From the source paper's Table 1 (symmetric $t$-based CIs assumed), agreement SDs are 0.091 and 0.052, Welch $p=0.067$, Hedges $g=0.90$ (rounding range 0.71--1.12; 0.76 with $z$-based CIs; 0.83 with the CIs given in the source's Results text); the reported 0.72 lies at the lower edge of the rounding range. The 95\% CI of $g=0.72$ with 9+9 participants is $-0.25$ to $1.67$, and the assurance of a 31-per-arm trial (directional) is 0.65. Prevalence 68/292 with the printed sensitivity and specificity reproduces the accuracies (0.682, 0.691). Planning from 9+9 pilots when the true $d$ is 0.72 gives a median planned $n$ of 31 (IQR 15--80) and leaves 50\% of planned trials under 80\% power. At $a=0.78$ the implied rates are $r_c$ 0.78 vs 0.83 and $r_w$ 0.68 vs 0.82 (control vs trained); over $a=0.70$--$0.86$ the arm difference is +0.05 to +0.06 for $r_c$ and +0.10 to +0.21 for $r_w$. The assumption-free split is +0.04 (correct AI) and +0.03 (wrong AI); within rounding 0.03--0.05 vs 0.02--0.04.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+Collab-CXR, pooled reads & \multicolumn{2}{c}{AI not shown} & \multicolumn{2}{c}{AI shown}\\
+ & agreement/accuracy & $r_c$/$r_w$ & agreement/accuracy & $r_c$/$r_w$\\\midrule
+Four labels ($a$ 0.89) & 0.845/0.845 & 0.888/0.498 & 0.872/0.859 & 0.912/0.558\\
+Airspace opacity ($a$ 0.84) & 0.806/0.819 & 0.871/0.460 & 0.846/0.818 & 0.894/0.590\\\bottomrule
+\end{tabular}
+\caption{Collab-CXR, all reads pooled within condition, cut-off 0.5; $a$ = AI accuracy (\texttt{results/collabcxr.json}).}
+\end{table}
+
+\textbf{Collab-CXR.} Reader-level changes (AI shown minus not shown): agreement +0.029 (0.021 to 0.037), accuracy +0.016 (0.010 to 0.023), $r_w$ +0.060 (reader bootstrap). Over the four labels the extra agreement splits into +0.021 (correct AI) and +0.007 (wrong AI). For the read-level changes with readers and cases resampled together, the 95\% CIs are 0.017 to 0.038 (agreement) and 0.005 to 0.024 (accuracy). Effects were similar across designs (agreement +0.029, +0.023, +0.035). For airspace opacity, agreement rose by 0.039 with accuracy $-0.003$ ($-0.020$ to 0.019 two-way), the extra agreement split equally between a correct (+0.020) and a wrong AI (+0.021). This depends on the cut-off: at 0.3 the airspace change is +0.097 agreement and $-0.025$ accuracy, at 0.7 +0.001 and +0.007. Atelectasis is nested under airspace opacity in the reporting form (57\% of its reads were not displayed and recorded as 0); restricting to displayed reads changes its agreement/accuracy change from $-0.000$/+0.009 to +0.028/+0.035. In design 3 (35 readers, same 50 cases without then with AI) readers disagreed with the AI on 18.0\% of unaided reads; of those disagreements they switched to the AI in 51.7\% when it was correct and 24.4\% when it was wrong (471 beneficial, 330 harmful switches); aided accuracy 0.862 vs unaided 0.842 and always-follow-AI 0.889.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.49\linewidth]{collabcxr_following.png}\hfill
+\includegraphics[width=0.49\linewidth]{sim_power.png}
+\caption{Left: following rates in Collab-CXR (pooled reads, cut-off 0.5). Right: simulated power (Welch $t$) for agreement (blue) and accuracy (orange) with 25 (dashed) or 292 cases (solid); panel A: following rates as implied by the source's arm means; panel B: the same agreement gain with discriminating following; reader SD 0.5.}
+\end{figure}
+
+\textbf{Simulation.} In scenario A with 292 cases and reader SD 0.5 (standardised agreement difference near 1.0), power for agreement is 0.59, 0.93 and 0.99 with 9, 20 and 31 readers per arm, and power for accuracy 0.07, 0.10 and 0.12. Calibrated to $g\approx0.72$, 31 per arm give 0.79 for agreement and 0.09 for accuracy. In a separate run (different seed) correlations of 0, 0.5 and 0.9 give accuracy power 0.13, 0.17 and 0.21 at 31 per arm (base grid cell 0.12; Monte Carlo SE about 0.02 with 400 replicates). In scenario B the same agreement gain carries a +0.09 accuracy gain with power 0.98 already at 9 per arm.
+
+\section{Limitations}
+The identities need both dental arms to have read the same cases (the paper describes one set of 292 cases for all participants). The implied rates depend on an AI accuracy that the paper reports only from cross-validation; the split uses rounded arm means and carries the trial's large sampling uncertainty. Collab-CXR concerns chest radiographs read by radiologists, not dental students; its binary decisions depend on our cut-off; labels are nested and not independent; design 2 repeats cases and design 3 confounds AI with order. Reader-only CIs are conditional on cases. The simulation uses chosen variance components and reader-level Welch tests rather than crossed mixed models. Nothing here re-analyses the dental trial's data or evaluates its AI model.
+
+\section{Availability}
+Code (MIT), tests, experiments and results: \url{https://github.com/Decadentry/aireliance}; software DOI 10.5281/zenodo.XXXXXXX. Data: Collab-CXR, OSF \url{https://osf.io/z7apq/} (CC BY 4.0), fetched by \texttt{scripts/download\_collabcxr.py}. Independent implementation; the source paper's authors have not reviewed or endorsed it. Research and education use only; not a medical device.
+
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}
